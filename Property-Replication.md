@@ -1,0 +1,31 @@
+You can replicate Actor properties in UE4Haxe using the :ureplicate metadata. E.g.,
+
+```
+@:uproperty @:ureplicate
+public var replicatedVar:Int;
+
+@:uproperty @:ureplicate(OwnerOnly)
+public var replicatedOnlyToOwner:PStruct<FString>;
+```
+
+Unreal only supports replication of UProperties.
+
+If a parameter is not specified for :ureplicate, it is assumed the property should always replicate. Otherwise, the following values are allowed (corresponding to the Unreal C++ counterparts):
+- InitialOnly
+- OwnerOnly
+- SkipOwner
+- SimulatedOnly
+- AutonomousOnly
+- SimulatedOrPhysics
+- InitialOrOwner
+
+Alternatively, you can specify the name of a member function that should be used for custom replication, e.g.,
+```
+@:uproperty @:ureplicate(shouldReplicateWeapon)
+public var weapon:MyWeapon;
+public function shouldReplicateWeapon() : Bool { .... }
+```
+
+This corresponds to the COND_Custom behavior in Unreal C++. See https://www.unrealengine.com/blog/network-tips-and-tricks for more information.
+
+The glue generator will automatically create a C++ implementation of GetLifetimeReplicatedProps (as well as an implementation of PreReplication for custom-replicated properties). It is not necessary (or allowed) to implement these methods yourself. It will also automatically add the "Replicated" tag to the C++ UPROPERTY definition, making it unnecessary to add it to the :uproperty metadata.
