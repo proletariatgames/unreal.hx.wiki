@@ -6,17 +6,17 @@ You can declare UE delegate types by extending one of the following classes:
 - DynamicMulticastDelegate
 
 The type parameter is the function signature of the delegate, e.g.:
-```
+```haxe
 class FMyCustomEvent extends unreal.DynamicMulticastDelegate<Int->Int->Void> {}
 ```
 
 To specify that the bound functions for the delegate should be const, use :thisConst metadata:
-```
+```haxe
 @:thisConst class FConstNotify extends unreal.Delegate<Void->Void> {}
 ```
 
 For DynamicMulticastDelegates that can be bound in Blueprints, you can use :ueParamName metadata to specify the name of the argument as it will appear in Blueprints. If not specified, a default name will be chosen:
-```
+```haxe
 @:ueParamName("Instigator") @:ueParamName("DamageCauser") @:ueParamName("DamageDealt")
 class FDiedEvent extends unreal.DynamicMulticastDelegate<APawn->AActor->Int->Void> {}
 
