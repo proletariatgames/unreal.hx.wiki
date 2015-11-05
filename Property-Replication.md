@@ -35,6 +35,7 @@ You can have a function get called whenever the property value is changed due to
 ```haxe
 @:uproperty @:ureplicate(OwnerOnly)
 public var hitPoints:Int;
+
 @:ufunction
 function onRep_hitPoints() : Void {
   trace('hitpoints updated!');
