@@ -12,6 +12,7 @@ class FMyCustomEvent extends unreal.DynamicMulticastDelegate<Int->Int->Void> {}
 
 To specify that the bound functions for the delegate should be `const`, use `:thisConst` metadata:
 ```haxe
+// only binds to C++ functions with the signature "void foo() const"
 @:thisConst class FConstNotify extends unreal.Delegate<Void->Void> {}
 ```
 
