@@ -1,3 +1,31 @@
+# Declaring UENUMs in Haxe
+You declare a UENUM using the `:uenum` metadata. Any UENUM properties can be specified as parameters of `:uenum`, similarly to how `:uclass` works.
+
+```haxe
+@:uenum(BlueprintType) enum EJumpType {
+  Normal;
+  DoubleJump;
+  WallJump;
+}
+
+@:uclass class MyCharacter extends ACharacter {
+  // Make this function available to call from Blueprints, with the JumpType as a pin!
+  @:ufunction(BlueprintCallable, Category=Jumping)
+  public function PlayJump(jumpType:EJumpType) {
+    ...
+  }
+}
+```
+
+You can also use `:umeta` to specify properties on each enum value:
+```haxe
+@:uenum(BlueprintType) enum ETestHxEnumClass {
+  @:umeta(DisplayName="First Entry") E_1st;
+  @:umeta(DisplayName="Second Entry") E_2nd;
+  @:umeta(DisplayName="Third Entry") E_3rd;
+}
+```
+
 # Declaring C++ Enums externs
 On your `/Externs` folder, it's possible to define extern C++ enums. Since there are numerous ways to define an enum, one must look at the enum definition and determine some properties.
 
