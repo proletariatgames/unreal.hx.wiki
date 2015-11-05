@@ -5,7 +5,7 @@ You can replicate Actor properties in UE4Haxe using `:ureplicate`. E.g.,
 public var replicatedVar:Int;
 
 @:uproperty @:ureplicate(OwnerOnly)
-public var replicatedOnlyToOwner:PStruct<FString>;
+public var replicatedOnlyToOwner:FString;
 ```
 
 Unreal only supports replication of UProperties.
