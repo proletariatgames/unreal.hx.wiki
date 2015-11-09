@@ -16,10 +16,10 @@ To specify that the bound functions for the delegate should be `const`, use `:th
 @:thisConst class FConstNotify extends unreal.Delegate<Void->Void> {}
 ```
 
-For DynamicMulticastDelegates that can be bound in Blueprints, you can use `:ueParamName` to specify the name of each argument as it will appear in Blueprints. If not specified, a default name will be chosen:
+For DynamicMulticastDelegates that can be bound in Blueprints, you can use `:uParamName` to specify the name of each argument as it will appear in Blueprints. If not specified, a default name will be chosen:
 ```haxe
-// ueParamNames are applied in the same order as the arguments
-@:ueParamName("Instigator") @:ueParamName("DamageCauser") @:ueParamName("DamageDealt")
+// uParamNames are applied in the same order as the arguments
+@:uParamName("Instigator") @:uParamName("DamageCauser") @:uParamName("DamageDealt")
 class FDiedEvent extends unreal.DynamicMulticastDelegate<APawn->AActor->Int->Void> {}
 
 @:uclass class ACharacter extends AActor {
