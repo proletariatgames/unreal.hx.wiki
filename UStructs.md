@@ -18,6 +18,7 @@ Alternatively, you can extend `:uextern` ustructs that were defined in C++.
 Limitations:
 - Only `:uproperty` member variables are supported.
 - Constructors are not currently supported.
+- Member functions cannot be exposed to C++. `:uexpose` does nothing.
 - Default values for uproperties are not currently supported.
 
 # Declaring C++-defined ustructs
