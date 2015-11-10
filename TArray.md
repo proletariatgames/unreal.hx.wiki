@@ -2,9 +2,9 @@
 
 Creating a TArray is really simple:
 
-'''haxe 
+```haxe 
 var playerList:TArray<APlayerController> = TArray.create();
-'''
+```
 
 ## Using a Tarray
 Tarrays work pretty much like Haxe arrays now.
