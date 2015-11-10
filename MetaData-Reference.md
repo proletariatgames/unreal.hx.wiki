@@ -6,7 +6,7 @@
 * `@:uenum([flags])` - used to declare UE4 `UENUM` with the corresponding flags. See [Enums](Enums).
 * `@:uexpose` - the following data member or member function should be exposed to C++. This is not required for `@:uproperty` nor `@:ufunction` since those are automatically exposed to C++.
 * `@:uextern` - used before an `extern class` declaration to indicate that the class is defined in C++
-* `@:umeta(flags)` - used in `@:uenum` delcarations to add metadata to individual enum values.See [Enums](Enums).
+* `@:umeta(properties)` - used in `@:uenum` delcarations to add metadata to individual enum values. See [Enums](Enums).
 * `@:ufunction([flags]` - the following function is a UE4 `UFUNCTION` with the corresponding `flags`.
 * `@:uParamName` - used exclusively before Delegate class definitions to indicate the parameter names that will go with the types in the Delegate definition. See [Declaring delegate types](Declaring-delegate-types).
 * `@:uproperty([flags])` - the following data member is a UE4 `UPROPERTY` with the corresponding `flags`.
