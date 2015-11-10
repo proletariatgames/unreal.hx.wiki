@@ -8,7 +8,14 @@ var playerList:TArray<APlayerController> = TArray.create();
 
 ## Using a Tarray
 Tarrays work pretty much like Haxe arrays now.
-You can access them like arr[i] and you can set like arr[i]=10
+You can access them like 
+```haxe
+arr[i] 
+```
+and you can set like 
+```haxe
+arr[i]=10
+```
 
 You can now iterate through Tarrays with foreach loops
 for(player in playerList) {
