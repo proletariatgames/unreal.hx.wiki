@@ -6,6 +6,11 @@ Creating a TArray is really simple:
 var playerList:TArray<APlayerController> = TArray.create();
 ```
 
+As with any templated function call, you can also use `unreal.TypeParam` to help typing:
+```haxe
+var playerList = TArray.create(new unreal.TypeParam<APlayerController>());
+```
+
 ## Using a Tarray
 Tarrays work pretty much like Haxe arrays now.
 You can access them like 
