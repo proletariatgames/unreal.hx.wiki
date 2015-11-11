@@ -11,8 +11,10 @@ As with any templated function call, you can also use `unreal.TypeParam` to help
 var playerList = TArray.create(new unreal.TypeParam<APlayerController>());
 ```
 
-## Using a Tarray
-Tarrays work pretty much like Haxe arrays now.
+Note that `unreal.TypeParam` is a dummy type that only helps with typing. It doesn't allocate a new type and has the exact same performance as typing like above
+
+## Using a TArray
+TArrays work pretty much like Haxe arrays now.
 You can access them like 
 ```haxe
 arr[i] 
