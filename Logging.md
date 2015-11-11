@@ -15,5 +15,5 @@ trace("Error", "SomeError");
 ```
 
 ```haxe
-trace("FatalError", "SomeError"); // use this only if the error is not recoverable
+trace("Fatal", "SomeError"); // use this only if the error is not recoverable
 ```
