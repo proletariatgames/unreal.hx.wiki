@@ -26,6 +26,8 @@ public var weapon:MyWeapon;
 public function shouldReplicateWeapon() : Bool { .... }
 ```
 
+Note: do **not** mark the custom replication function as `@:ufunction`. This will cause a duplicate definition compiler error.
+
 This corresponds to the `COND_Custom` behavior in Unreal C++. See https://www.unrealengine.com/blog/network-tips-and-tricks for more information.
 
 The glue generator will automatically create a C++ implementation of `GetLifetimeReplicatedProps` (as well as an implementation of `PreReplication` for custom-replicated properties). It is not necessary (or allowed) to implement these methods yourself. It will also automatically add the "Replicated" tag to the C++ `UPROPERTY` definition, making it unnecessary for you to add it to the `:uproperty` metadata.
