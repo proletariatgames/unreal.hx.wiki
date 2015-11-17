@@ -1,0 +1,38 @@
+In order to use external code that is defined on UE4, you must provide the C++ definition to it. UE4Haxe covers already a good part of the API in externs - thanks to the Extern Generator project - which generates all `UFUNCTION` and `UPROPERTY` members for `UCLASS`, `USTRUCT` and `UENUM` definitions.
+
+This doesn't cover all of it - specially if you need a specific API that is not available for blueprints. So you can add more definitions to it when needed
+
+## Extern Baker
+
+The Haxe compilation happens in two steps: First, it _bakes_ all the externs that are defined in `YourProject/Haxe/Externs` and `YourProject/Plugins/UE4Haxe/Haxe/Externs` into actual Haxe wrappers, and then actually compiles your custom classes definitions (anything that is inside `Haxe/Static`).
+
+This allows for extern code definitions to be very expressive and slim. Any `.hx` file put into the `Haxe/Externs` folder will be processed by the extern baker, which in turn will generate code into the `Haxe/Generated` folder.
+
+## Basics
+
+Any extern class/enum/struct may contain the following metadatas:
+ * `@:uextern` - Tells the Extern Baker that this class is an unreal extern. Required
+ * `@:glueCppIncludes("path/to/header.h"[,"path/to/another/header.h",...])` - Specifies which headers in UE-land define the type that is being extern. Required
+ * `@:umodule` - Tells Haxe's build system which module this extern is defined. The build system will then pick this up when adding module dependencies. Optional
+ * `@:uname` - Allows to extern a class with a different name than in Unreal. Useful for example for taking off Unreal's prefixes from the Haxe classes. Optional - the same name as the class (without the package) is assumed if no `@:uname` meta is present
+
+## UObject-derived externs
+
+
+UObject example:
+```haxe
+@:glueCppIncludes("path/to/some/header.h")
+@:uextern extern class AMyObject extends unreal.AActor // this could be any subclass of UObject
+{
+  public var someProperty : unreal.UObject;
+  public function someFunction() : unreal.Int32;
+}
+```
+
+## Other classes/structs that are not derived from UObjects
+
+The syntax for externing a non-`UObject`-derived class is the same as `UObject` derived. The Extern Baker will know which kind of extern it is by looking at the superclass:
+
+## UENUM externs
+
+See [Enums](Enums)
