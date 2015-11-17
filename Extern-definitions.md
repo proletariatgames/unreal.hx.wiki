@@ -97,6 +97,7 @@ C++ type                 | Haxe type
 
 #### Pointers to Non-UObjects
 
-When dealing with pointers to non-uobjects, one can use either `unreal.PHaxeCreated<>` or `unreal.PExternal<>` as the ownership modifier. `PHaxeCreated`
+When dealing with pointers to non-uobjects, one can use either `unreal.PHaxeCreated<>` or `unreal.PExternal<>` as the ownership modifier. `PHaxeCreated` should be used when it is our responsibility to call `delete` on it - for example when the type was created through the `new` function; Otherwise `PExternal` should be used.
+When a `PHaxeCreated` instance is garbage collected, it will call `delete` on the wrapped UE instance
 
 ### "Special" types
