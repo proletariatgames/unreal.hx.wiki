@@ -11,16 +11,19 @@ This allows for extern code definitions to be very expressive and slim. Any `.hx
 ## Basics
 
 Any extern class/enum/struct may contain the following metadatas:
- * `@:uextern` - Tells the Extern Baker that this class is an unreal extern. Required
- * `@:glueCppIncludes("path/to/header.h"[,"path/to/another/header.h",...])` - Specifies which headers in UE-land define the type that is being extern. Required
- * `@:umodule` - Tells Haxe's build system which module this extern is defined. The build system will then pick this up when adding module dependencies. Optional
- * `@:uname` - Allows to extern a class with a different name than in Unreal. Useful for example for taking off Unreal's prefixes from the Haxe classes. Optional - the same name as the class (without the package) is assumed if no `@:uname` meta is present
+ * `@:uextern` - Tells the Extern Baker that this class is an unreal extern. _Required_
+ * `@:glueCppIncludes("path/to/header.h"[,"path/to/another/header.h",...])` - Specifies which headers in UE-land define the type that is being extern. _Required_
+ * `@:umodule` - Tells Haxe's build system which module this extern is defined. The build system will then pick this up when adding module dependencies. _Optional_
+ * `@:uname` - Allows to extern a class with a different name than in Unreal. Useful for example for taking off Unreal's prefixes from the Haxe classes. _Optional_ - the same name as the class (without the package) is assumed if no `@:uname` meta is present
 
 ## UObject-derived externs
 
 
 UObject example:
 ```haxe
+// this file is at Haxe/Externs/somePackage/AMyObject.hx
+package somePackage;
+
 @:glueCppIncludes("path/to/some/header.h")
 @:uextern extern class AMyObject extends unreal.AActor // this could be any subclass of UObject
 {
@@ -32,6 +35,21 @@ UObject example:
 ## Other classes/structs that are not derived from UObjects
 
 The syntax for externing a non-`UObject`-derived class is the same as `UObject` derived. The Extern Baker will know which kind of extern it is by looking at the superclass:
+
+```haxe
+// this file is at Haxe/Externs/somePackage/FMyStruct.hx
+package somePackage;
+
+@:glueCppIncludes("path/to/some/header.h")
+@:uextern extern class FMyStruct // this could actually extend other structs
+{
+  // definition goes here
+}
+```
+
+You can define basically any struct/class that is used by unreal - this is not limited only to USTRUCTs
+
+For information on how to create your own USTRUCTs, see [UStructs](UStructs)
 
 ## UENUM externs
 
