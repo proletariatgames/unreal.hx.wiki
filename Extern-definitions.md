@@ -87,4 +87,16 @@ Any `@:uextern` uobject can be used as a type inside externs. They will always b
 
 Any `@:uextern` non-uobject can also be used as a type inside externs. By default, they will be expected to be used by value (i.e. not as a pointer or reference). You can use the following ownership modifiers:
 
+C++ type                 | Haxe type
+-------------------------|------------------
+`MyStruct` (no modifier) | `MyStruct`
+`MyStruct&`              | `unreal.PRef<MyStruct>`
+`const MyStruct`         | `Const<MyStruct>`
+`const MyStruct&`        | `Const<unreal.PRef<MyStruct>>`
+`MyStruct *`             | See below
+
+#### Pointers to Non-UObjects
+
+When dealing with pointers to non-uobjects, one can use either `unreal.PHaxeCreated<>` or `unreal.PExternal<>` as the ownership modifier. `PHaxeCreated`
+
 ### "Special" types
