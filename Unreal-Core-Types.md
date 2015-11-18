@@ -73,4 +73,4 @@ You can check out TArray.hx to see what is currently implemented from UE4 and fo
 
 ### Performance considerations
 
-Using `TArrays` is slow. Every time an index getter is accessed, a new Haxe wrapper for the underlying type is created (unless it's a basic type). Also there is some cost associated with the templated code generation for Haxe which also impacts on the performance. Haxe arrays are encouraged to be used whenever performance is critical and no garbage collections issues [TODO] are there
+Using `TArrays` is slow. Every time an index getter is accessed, a new Haxe wrapper for the underlying type is created (unless it's a basic type). Also there is some cost associated with the templated code generation for Haxe which also impacts on the performance. Haxe arrays are encouraged to be used whenever performance is critical and no garbage collection issues [TODO] are there
