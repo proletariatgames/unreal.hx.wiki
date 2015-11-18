@@ -23,4 +23,6 @@ someArray[0].pointerEquals(someAray[0]);
 ```
 
 ## CoreAPI.equals
-Structural equality. First checks for physical equality, and for non-uobject types, it uses C++'s `operator ==` if available
+Structural equality. First checks for physical equality, and for non-uobject types, it uses C++'s `operator ==` if available.
+
+Sometimes you may want to make a type not use its `operator ==` even if it is available - you can add the `@:noEquals` metadata to the pre-baked extern
