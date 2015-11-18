@@ -84,7 +84,7 @@ Sometimes you may want or need to create a struct not using `new` - instead havi
  * *Operators* - UE4Haxe supports some C++ operators. Whenever possible, it follows the CLI naming convention for naming them:
    * Array (bracketed) access: `get_Item` and `set_Item` - for getting and setting a new item
    * Dereference operator (*someInstance): `op_Dereference`
-   * Equals operator: [TODO]
+   * Equals operator: Added automatically. See [Equality](Equality) for more info
    * Copy operator: [TODO]
 
 You can define these names through a `@:uname` function or just use the actual function name.
