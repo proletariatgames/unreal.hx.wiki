@@ -16,6 +16,8 @@ Any extern class/enum/struct may contain the following metadatas:
  * `@:umodule` - Tells Haxe's build system which module this extern is defined. The build system will then pick this up when adding module dependencies. _Optional_
  * `@:uname` - Allows to extern a class with a different name than in Unreal. Useful for example for taking off Unreal's prefixes from the Haxe classes. _Optional_ - the same name as the class (without the package) is assumed if no `@:uname` meta is present
 
+Only public and protected functions and properties can be made extern.
+
 ### UObject-derived externs
 
 It's very simple to create externs for UObject-derived classes.
@@ -112,6 +114,7 @@ Unreal type | Haxe Type
 `uint64`    | `unreal.FakeUInt64`*
 `float`     | `unreal.Float32`
 `double`    | `unreal.Float64` or `Float`
+`bool`      | `Bool`
 
 `*` - Some unsigned types are not fully supported by hxcpp. For this reason, the signed version is used but they are still generated as unsigned on the glue part
 
@@ -138,4 +141,24 @@ When a `PHaxeCreated` instance is garbage collected, it will call `delete` on th
 
 ### "Special" types
 
-There are some types that are treated in a special way inside UE4Haxe. 
+There are some types that are treated in a special way inside UE4Haxe:
+
+#### TCHAR *
+TCHAR * is `unreal.TCharStar` in Haxe. It's just a typedef to a String, and a special conversion is done to make this happen. The drawback is that we cannot modify any `TCHAR *` contents inside Haxe code, or let some native UE function modify a `TCHAR *` sent to Unreal
+
+#### TSubclassOf
+`TSubclassOf<>` is `unreal.TSubclassOf<>` in Haxe. It's just a typedef to a `unreal.UClass`, and performs the conversion automatically under-the-hood
+
+#### TWeakObjectPtr
+`TWeakObjectPtr<>` is `unreal.TWeakObjectPtr<>` in Haxe. It's just a typedef to its underlying type, and performs the conversion automatically under-the-hood. This means that its weak pointer abilities are only effective in the external Unreal code, or in uextension [TODO] Haxe code that is defined with `@:uproperty` or `@:uexpose`
+
+#### Lambda types
+If a Haxe function signature is found in any of the extern definitions, the type will be considered a C++ Lambda type. A wrapper to and from lambda types will be generated, and the Haxe function will be kept from being garbage collected while the lambda type is still alive
+
+#### Method pointers
+Sometimes an object pointer to a member function is required on Unreal code. For example, delegates' `BindUObject` variants take a pointer to a UObject member. In haxe terms, this is a `unreal.MethodPointer<ThisObjectType, HaxeFunctionSignature>`. For example, `unreal.MethodPointer<UObject, Int->Void>` is a method pointer of a `UObject`-derived type, which takes an Int and returns nothing.
+
+> Please note that you can use `MethodPointer` only for Haxe types that derive from `UObject`
+> (uextension [TODO]) and only in those cases, for functions that have `@:ufunction` or `@:uexpose` metadata.
+
+
