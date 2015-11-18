@@ -65,5 +65,5 @@ However, in some cases we do want `uobject`-derived types to be called without a
 In this case, you must use the special `@:typeName` metadata:
 
 ```haxe
-  @:typeName @:global public static function NewObject<T>():T;
+  @:typeName @:global public static function NewObject<T>():PExternal<T>; // PExternal indicates that the returned type is a pointer
 ```
