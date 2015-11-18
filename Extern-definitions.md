@@ -18,6 +18,7 @@ Any extern class/enum/struct may contain the following metadatas:
 
 ### UObject-derived externs
 
+It's very simple to create externs for UObject-derived classes.
 
 UObject example:
 ```haxe
@@ -36,6 +37,8 @@ package somePackage;
   public function someFunction(arg:Bool) : unreal.Int32;
 }
 ```
+
+For more information about uobject-derived externs, see [TODO] (add entry talking about GC issues)
 
 ### Other classes/structs that are not derived from UObjects
 
