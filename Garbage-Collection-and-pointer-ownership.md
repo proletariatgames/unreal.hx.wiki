@@ -1,4 +1,10 @@
 There are some very important considerations when dealing with unreal object in Haxe.
 
 ## GC's don't mix
-Unreal uses a mixed garbage collection / manual collection / shared pointers system. 
+Unreal uses a mixed garbage collection / manual collection / shared pointers system. For types derived from UObjects, it uses garbage collection; for everything else it mostly uses pass-by-value structs or reference to structs, or shared pointers.
+Haxe can handle cleaning up pass-by-value structs, shared pointers and actual raw pointers (which are rare) automatically - provided that you [mark them accordingly](Extern-definitions#pointers-to-non-uobjects)
+
+For UObject-derived types, there is no way to deal with both garbage collection systems and not run into circular reference issues that never get collected.
+
+So instead, all UObject-derived types still need to follow the same rules as Unreal applies to them - only references that are UPROPERTY can keep an instance alive.
+This means that you can end up with a Haxe UObject which is still alive, but points to a dead (already collected) `UObject`. Beware of this behavior!
