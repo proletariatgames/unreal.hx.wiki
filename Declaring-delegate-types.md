@@ -25,7 +25,7 @@ class FDiedEvent extends unreal.DynamicMulticastDelegate<APawn->AActor->Int->Voi
 @:uclass class ACharacter extends AActor {
   // can be bound to in blueprints with parameter names
   @:uproperty(BlueprintAssignable, Category=Pawn)
-  FDiedEvent DiedEvent;
+  var DiedEvent:FDiedEvent;
 }
 ```
 
