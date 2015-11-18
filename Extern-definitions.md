@@ -162,3 +162,5 @@ Sometimes an object pointer to a member function is required on Unreal code. For
 > (uextension [TODO]) and only in those cases, for functions that have `@:ufunction` or `@:uexpose` metadata.
 
 
+#### Shared and Weak pointers
+All shared/weak pointer variants `TSharedPtr`, `TWeakPtr`, `TSharedRef`, `TThreadSafeSharedPtr`, etc. work on Haxe, and they are available on the `unreal` package. One can access them as if they were normal objects, and pass them around; In order to create one shared pointer, one must have a `PHaxeCreated` type (see pointer ownership above). `PHaxeCreated` types have the relevant `toSharedPtr()` and similar function calls
