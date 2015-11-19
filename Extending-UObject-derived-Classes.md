@@ -15,14 +15,15 @@ The following metadatas can be applied at class-level:
 
 You can define any Haxe type, property or function inside a uextension class. Only the functions that have either `@:ufunction` or `@:uexpose` metadata, and the properties that have either `@:uproperty` or `@:uexpose` metadata will be exported to Unreal. These properties and functions will need to follow the type restrictions that apply to [externs](Extern-definitions#supported-types).
 
-## UCLASS metas
+## Metadata
+### UCLASS metas
 UE4Haxe supports any UCLASS meta using the `@:uclass()` syntax. Example:
 
 ```haxe
 @:uclass(meta=[BlueprintSpawnableComponent])
 ```
 
-## UPROPERTY metas
+### UPROPERTY metas
 UE4Haxe supports any UPROPERTY meta using the `@:uproperty()` syntax. Example:
 
 ```haxe
@@ -30,7 +31,9 @@ UE4Haxe supports any UPROPERTY meta using the `@:uproperty()` syntax. Example:
 public var someName:FName;
 ```
 
-## UFUNCTION metas
+If you want to replicate actor properties, see [property replication](Property-Replication)
+
+### UFUNCTION metas
 UE4Haxe supports any UFUNCTION meta using the `@:ufunction()` syntax.
 
 Some metadatas may require the definition of a `_Implementation` function or may not allow the function itself to be implemented. For example:
