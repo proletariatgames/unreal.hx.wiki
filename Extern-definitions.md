@@ -85,14 +85,15 @@ Sometimes you may want or need to create a struct not using `new` - instead havi
    * Array (bracketed) access: `get_Item` and `set_Item` - for getting and setting a new item
    * Dereference operator (*someInstance): `op_Dereference`
    * Equals operator: Added automatically. See [Equality](Equality) for more info
-   * Copy operator: [TODO]
+   * Copy operator: Added automatically - can be disabled by adding `@:noCopy` metadata. You can use it by calling `CoreAPI.copy` / `CoreAPI.copyStruct`
+   * Increment (`++`) / Decrement (`--`) operators: `op_Increment`, `op_Decrement`
+   * Not (`!`) operator: `op_Not`
 
 You can define these names through a `@:uname` function or just use the actual function name.
 
 ### UENUM externs
 
 See [Enums](Enums)
-
 
 ## Supported types
 
@@ -150,7 +151,7 @@ TCHAR * is `unreal.TCharStar` in Haxe. It's just a typedef to a String, and a sp
 `TSubclassOf<>` is `unreal.TSubclassOf<>` in Haxe. It's just a typedef to a `unreal.UClass`, and performs the conversion automatically under-the-hood
 
 #### TWeakObjectPtr
-`TWeakObjectPtr<>` is `unreal.TWeakObjectPtr<>` in Haxe. It's just a typedef to its underlying type, and performs the conversion automatically under-the-hood. This means that its weak pointer abilities are only effective in the external Unreal code, or in uextension [TODO] Haxe code that is defined with `@:uproperty` or `@:uexpose`
+`TWeakObjectPtr<>` is `unreal.TWeakObjectPtr<>` in Haxe. It's just a typedef to its underlying type, and performs the conversion automatically under-the-hood. This means that its weak pointer abilities are only effective in the external Unreal code, or in [uextension](Extending-UObject-derived-Classes) Haxe code that is defined with `@:uproperty` or `@:uexpose`
 
 #### Lambda types
 If a Haxe function signature is found in any of the extern definitions, the type will be considered a C++ Lambda type. A wrapper to and from lambda types will be generated, and the Haxe function will be kept from being garbage collected while the lambda type is still alive
@@ -159,7 +160,7 @@ If a Haxe function signature is found in any of the extern definitions, the type
 Sometimes an object pointer to a member function is required on Unreal code. For example, delegates' `BindUObject` variants take a pointer to a UObject member. In haxe terms, this is a `unreal.MethodPointer<ThisObjectType, HaxeFunctionSignature>`. For example, `unreal.MethodPointer<UObject, Int->Void>` is a method pointer of a `UObject`-derived type, which takes an Int and returns nothing.
 
 > Please note that you can use `MethodPointer` only for Haxe types that derive from `UObject`
-> (uextension [TODO]) and only in those cases, for functions that have `@:ufunction` or `@:uexpose` metadata.
+> ([uextension](Extending-UObject-derived-Classes)) and only in those cases, for functions that have `@:ufunction` or `@:uexpose` metadata.
 
 
 #### Shared and Weak pointers
