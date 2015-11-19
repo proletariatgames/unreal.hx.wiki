@@ -183,6 +183,19 @@ Adding `@:hasCopy` and `@:hasEquals` will cancel previously added `@:noCopy` and
 > the `Haxe/Externs` folder) with the baked externs (which are generated into `Haxe/Generated/Externs`).
 > The first ones are included in the UE4Haxe repo, while the latter should be ignored by version control
 
+## Circular references
+If you want to extern a C++ class which in its turn references a [Haxe-generated type](Extending-UObject-derived-Classes), you will quickly realize that since extern baking is a completely different compilation step, it still has no knowledge about the Haxe class.
+In these cases, you can add a kind of "forward reference" to the Extern Baker, which can be an empty `@:uextern extern class` with just which type it extends and the include header for it.
+
+Example:
+```haxe
+@:glueCppIncludes("MyClass.h") // it's always the class name without the unreal prefix
+@:uextern extern class AMyClass extends unreal.AActor {
+}
+```
+
+Be sure to make it use the same file name as your original file, as well as the original Haxe name (with its `@:uname` if needed)
+
 ## Troubleshooting
 
 ### Extern baker is not touching a file that has changed
