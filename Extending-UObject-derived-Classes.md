@@ -46,7 +46,7 @@ function test():Void; // we shouldn't provide a body to this function
 ## Referencing from C++
 You can use the generated Haxe classes in C++ like you would with any C++ generated class. Haxe will name the header file as its `@:uname` without the unreal prefix. So for example `AMyClass` will become `MyClass.h`
 
-### Extending from C++
+### C++ extends Haxe
 Special caution must be taken when extending a Haxe-generated class from C++. On your class constructor, you should add `this->haxeGcRef.set(this->createHaxeWrapper());`:
 
 ```C++
