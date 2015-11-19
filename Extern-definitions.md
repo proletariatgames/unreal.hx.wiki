@@ -176,7 +176,7 @@ Adding `@:hasCopy` and `@:hasEquals` will cancel previously added `@:noCopy` and
 
 > you can identify if the file was generated or not by looking at the header
 > generated headers will contain the ue4hx ascii art and a warning stating that it was generated
-
+-
 > Warning: do not confuse the pre-baked generated externs from UE4HaxeExternGenerator (which are contained within
 > the `Haxe/Externs` folder) with the baked externs (which are generated into `Haxe/Generated/Externs`).
 > The first ones are included in the UE4Haxe repo, while the latter should be ignored by version control
