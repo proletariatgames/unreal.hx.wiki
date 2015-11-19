@@ -12,3 +12,7 @@
 * `@:uproperty([flags])` - the following data member is a UE4 `UPROPERTY` with the corresponding `flags`. See [Extending-UObject-derived-Classes#uproperty-metas](uextension section).
 * `@:ureplicate([flags])` - the matching `@:uproperty` should be replicated using the UE4 `flags`. See [Property Replication](Property-Replication).
 * `@:ustruct([flags])` - used before a `@:uextern` class declaration to indicate that the external class is a UE4 `USTRUCT` with the corresponding `flags`. See [UStructs](UStructs).
+* `@:global([namespace])` - used on a static function or variable to tell that it's a global function/property. You can add the package definition if it has one.
+* `@:typeName` - tells that the generic should be applied using the type name, not the type itself. See [Templated types and functions](Templated-types-and-functions).
+* `@:noDefaultConstructor` - tells that the `@:uextern` class only has a `FObjectInitializer&` constructor, and no default constructor was provided.
+* `@:uoverrideSubobject("Name",Type)` - tells that the uextension class should call its `FObjectInitializer&` constructor with `.SetDefaultSubobjectClass<Type>("Name")`
