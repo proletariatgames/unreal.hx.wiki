@@ -6,6 +6,8 @@ With it enabled, compilation times are greatly enhanced, and are normally just a
 ## Setting up
 Cppia is enabled by default on any unreal.hx project. When unreal.hx is installed on a new project, two directories are created on the root `/Haxe` directory: `Static` and `Script`. By default, any game code inside `Static` will be statically compiled (as C++ in hxcpp), and any code inside `Script` will be compiled by cppia - unless this is a build which is being compiled without the Unreal Editor support. This behaviour can be changed in various manners which will be explained in a later section.
 
+Once you have compiled statically, you can iterate quickly without performing a full recompilation by using the `gen-build-script.hxml` (ie by calling `haxe gen-build-script.hxml` from the command-line). If you have your editor open, the editor will watch for compilations and automatically reload the scripts.
+
 ## Limitations and remarks
 
 * Cppia classes cannot replace already statically compiled classes. Because of this limitation, classes in `/Static` cannot reference classes in `/Script`. Classes in `/Script`, however, can reference and extend classes in `/Static`.
@@ -20,8 +22,19 @@ Cppia is enabled by default on any unreal.hx project. When unreal.hx is installe
 
 * Cppia is only active if it's not a standalone build. This cannot be changed for now.
 
+* Structs or delegates will always be compiled as static
+
+* If you add any `@:uproperty` property, or `@:ufunction` / `@:uexpose` functions, or override an unreal function, you will still need to recompile the static code
+
 ## Changing the default behaviour
 
 You can change the default behaviour of what can be compiled as static code, and what can be compiled as a script. You can override the `getConfig` function on `HaxeModuleRules`, or provide an extra json file called `uhxconfig.local`, with the following options:
  
- * `noStatic : true`: will compile everything - both `Static` and `Script` as a cppia module. Good for iterating on code that is already 
+ * `noStatic : true`: will compile everything - both `Static` and `Script` as a cppia module. Good for iterating on code that is already set to compile as `Static`. You can further selectively compile some classes as static - even with this flag - by adding the `@:ustatic` metadata to the class
+
+ * `disableCppia : true`: will disable cppia and compile everything as static code. This behaviour will also always happen on non-editor builds
+
+
+# Live code reloading
+
+Unreal.hx also supports live code reloading for both static and script types. By adding the `@:live` metadata to a function of an UObject-derived type, any changes made to that function and compiled through cppia will automatically be in effect - even in play-in-editor mode
