@@ -1,6 +1,6 @@
 Unreal.hx is powered by Haxe's C++ target ([hxcpp](https://github.com/HaxeFoundation/hxcpp)). Because of that, compilation times aren't faster than Unreal's own compilation, and because of the glue code generated, it can be even slower.
 
-In order to improve compilation times, unreal.hx supports cppia - which is a small virtual machine built into hxcpp, and completely compatible with it. With cppia, one can extend native hxcpp types, implement native hxcpp interfaces, and do pratically anything that you could do with hxcpp. For more information about cppia, see [this presentation about it](http://www.silexlabs.org/hxcpp-state-of-the-enum-union/).
+In order to improve compilation times, unreal.hx supports cppia (pronounced /sepia/) - which is a small virtual machine built into hxcpp, and completely compatible with it. With cppia, one can extend native hxcpp types, implement native hxcpp interfaces, and do pratically anything that you could do with hxcpp. For more information about cppia, see [this presentation about it](http://www.silexlabs.org/hxcpp-state-of-the-enum-union/).
 With it enabled, compilation times are greatly enhanced, and are normally just a couple of seconds.
 
 ## Setting up
