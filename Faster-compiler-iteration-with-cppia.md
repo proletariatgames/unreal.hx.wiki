@@ -28,7 +28,7 @@ Once you have compiled statically, you can iterate quickly without performing a 
 
 ## Changing the default behaviour
 
-You can change the default behaviour of what can be compiled as static code, and what can be compiled as a script. You can override the `getConfig` function on `HaxeModuleRules`, or provide an extra json file called `uhxconfig.local`, with the following options:
+You can change the default behaviour of what can be compiled as static code, and what can be compiled as a script. You can override the `getConfig` function on `HaxeModuleRules`, or provide an extra json file called `uhxconfig.local` (at the root of the project, as a sibling to your `.uproject`), with the following options:
  
  * `noStatic : true`: will compile everything - both `Static` and `Script` as a cppia module. Good for iterating on code that is already set to compile as `Static`. You can further selectively compile some classes as static - even with this flag - by adding the `@:ustatic` metadata to the class
 
