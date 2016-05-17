@@ -1,3 +1,5 @@
+> *This document describes the latest version that is on master (Haxe 3.3). For older versions (haxe 3.2 or Unreal 4.9), check the page wiki history*
+
 In order to use external code that is defined on UE4, you must provide the C++ definition to it. UE4Haxe covers already a good part of the API in externs - thanks to the Extern Generator project - which generates all `UFUNCTION` and `UPROPERTY` members for `UCLASS`, `USTRUCT` and `UENUM` definitions.
 
 This doesn't cover all of it - specially if you need a specific API that is not available for blueprints. So you can add more definitions to it when needed
@@ -132,13 +134,12 @@ C++ type                 | Haxe type
 `MyStruct` (no modifier) | `MyStruct`
 `MyStruct&`              | `unreal.PRef<MyStruct>`
 `const MyStruct`         | `Const<MyStruct>`
-`const MyStruct&`        | `Const<unreal.PRef<MyStruct>>`
+`const MyStruct&`        | `unreal.PRef<Const<MyStruct>>`
 `MyStruct *`             | See below
 
 #### Pointers to Non-UObjects
 
-When dealing with pointers to non-uobjects, one can use either `unreal.PHaxeCreated<>` or `unreal.PExternal<>` as the ownership modifier. `PHaxeCreated` should be used when it is our responsibility to call `delete` on it - for example when the type was created through the `new` function; Otherwise `PExternal` should be used.
-When a `PHaxeCreated` instance is garbage collected or when `dispose` is called on it, it will call `delete` on the wrapped UE instance.
+When dealing with pointers to non-uobjects, one can use either `unreal.POwnedPtr<>` or `unreal.PPtr<>` as the ownership modifier. `POwnedPtr` should be used when it is our responsibility to call `delete` on it - for example when the type was created through the `new` function; Otherwise `PPtr` should be used. You cannot use a `POwnedPtr` directly; Rather, you must convert to a shared pointer using one of its member methods. If no conversion happens, the memory **will leak**.
 
 ### "Special" types
 
@@ -151,7 +152,7 @@ TCHAR * is `unreal.TCharStar` in Haxe. It's just a typedef to a String, and a sp
 `TSubclassOf<>` is `unreal.TSubclassOf<>` in Haxe. It's just a typedef to a `unreal.UClass`, and performs the conversion automatically under-the-hood
 
 #### TWeakObjectPtr
-`TWeakObjectPtr<>` is `unreal.TWeakObjectPtr<>` in Haxe. It's just a typedef to its underlying type, and performs the conversion automatically under-the-hood. This means that its weak pointer abilities are only effective in the external Unreal code, or in [uextension](Extending-UObject-derived-Classes) Haxe code that is defined with `@:uproperty` or `@:uexpose`
+`TWeakObjectPtr<>` is `unreal.TWeakObjectPtr<>` in Haxe. It's just a typedef to its underlying type, and performs the conversion automatically under-the-hood. All UObject-derived objects are weak pointers in Unreal.hx already. You can check if the pointer is still valid by running the `isValid()` function.
 
 #### Lambda types
 If a Haxe function signature is found in any of the extern definitions, the type will be considered a C++ Lambda type. A wrapper to and from lambda types will be generated, and the Haxe function will be kept from being garbage collected while the lambda type is still alive
@@ -164,7 +165,9 @@ Sometimes an object pointer to a member function is required on Unreal code. For
 
 
 #### Shared and Weak pointers
-All shared/weak pointer variants `TSharedPtr`, `TWeakPtr`, `TSharedRef`, `TThreadSafeSharedPtr`, etc. work on Haxe, and they are available on the `unreal` package. One can access them as if they were normal objects, and pass them around; In order to create one shared pointer, one must have a `PHaxeCreated` type (see pointer ownership above). `PHaxeCreated` types have the relevant `toSharedPtr()` and similar function calls.
+All shared/weak pointer variants `TSharedPtr`, `TWeakPtr`, `TSharedRef`, `TThreadSafeSharedPtr`, etc. work on Haxe, and they are available on the `unreal` package. One can access them as if they were normal objects, and pass them around; In order to create one shared pointer, one must have a `POwnedPtr` type (see pointer ownership above). `POwnedPtr` types have the relevant `toSharedPtr()` and similar function calls.
+
+In order to access the underlying object, you must call `Get()` on the shared pointer.
 
 When using shared pointers and references in Haxe, each wrapper to it will increase one reference - which will be decreased once the wrapper is garbage collector or `dispose` is called. See [Garbage Collection](Garbage-Collection-and-pointer-ownership) for more information.
 
