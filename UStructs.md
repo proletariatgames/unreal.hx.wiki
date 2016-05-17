@@ -1,29 +1,34 @@
+> *This document describes the latest version that is on master (Haxe 3.3). For older versions (haxe 3.2 or Unreal 4.9), check the page wiki history*
+
 #Defining in Haxe
-You can create a ustruct in Haxe by extending UnrealStruct:
+You can create a ustruct in Haxe by creating a typedef to UnrealStruct. Its first type parameter should point to the very same typedef that is defining it, and the second should contain the struct definition:
+
 ```haxe
-class FHaxeStruct extends unreal.UnrealStruct
-{
+typedef FHaxeStruct = unreal.UnrealStruct<FHaxeStruct, [{
   @:uproperty
-  public var name:FString;
+  var name:FString;
   @:uproperty
-  public var fname:FName;
-}
+  var fname:FName;
+}]>;
 
 // Use the static create() function instead of operator new:
 var f = FHaxeStruct.create(); 
 ```
+
+> Please note that you cannot use keywords like `public`, `private` and `static` in this context. All fields in a struct definition are public by default.
+> If you must specify a private or static field, you may use the `@:private` or `@:static` metadata
 
 Alternatively, you can extend `:uextern` ustructs that were defined in C++.
  
 Limitations:
 - Only `:uproperty` member variables are supported.
 - Constructors are not currently supported.
-- Member functions cannot be exposed to C++. `:uexpose` does nothing.
+- Member functions cannot be exposed to C++. `:uexpose` or `:ufunction` do nothing.
 - Default values for uproperties are not currently supported.
 
 # Declaring C++-defined ustructs
 
-Declaring an extern ustruct is similar to declaring any extern class. Simply add the `:ustruct` metadata to indicate that it is a ustruct and thus can be extended by Haxe classes.
+Declaring an extern ustruct is similar to declaring any extern class (see [Extern definitions](Extern-definitions). Simply add the `:ustruct` metadata to indicate that it is a ustruct and thus can be extended by Haxe classes.
 
 ```haxe
 @:umodule("MyModule")
