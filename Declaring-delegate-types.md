@@ -1,4 +1,4 @@
-> *This document describes the latest version that is on master (Haxe 3.3). For older versions (haxe 3.2 or Unreal 4.9), check the history tab*
+> *This document describes the latest version that is on master (Haxe 3.3). For older versions (haxe 3.2 or Unreal 4.9), check the page wiki history*
 
 You can declare UE delegate types by creating a typedef to one of the following classes:
 - `Event`
