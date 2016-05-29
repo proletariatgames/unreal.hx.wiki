@@ -24,7 +24,7 @@ To actually be able to do something useful with this class, one probably would w
 
 Like templated classes declarations, declaring a templated function extern is very easy:
 ```haxe
-  @:uname("new") public static function create<T>():PHaxeCreated<TMyTemplate<T>>;
+  @:uname(".ctor") public static function create<T>():TMyTemplate<T>;
 ```
 
 The [Extern baker](Extern-definitions#extern-baker) will take care of generating the function correctly.

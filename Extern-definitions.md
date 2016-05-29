@@ -67,12 +67,12 @@ For information on how to create your own USTRUCTs from Haxe code, see [UStructs
 
 Non-UObject types can define operators, have constructors, etc. There are some special constructs for these types:
 
- * *Constructors* - You cannot use Haxe's `new` function for declaring constructors. Instead, you must define a static function that has a `@:uname("new")` metadata:
+ * *Constructors* - You can use Haxe's `new` function for declaring constructors. But if instead you want to define a function that creates a types using the C++ `new` operator, you can define a static function that has a `@:uname("new")` metadata:
 
 ```haxe
-  @:uname("new") public static function create(arg1:SupportedType, arg2:SupportedType2 /* ... */):PHaxeCreated<MyStruct>;
+  @:uname("new") public static function createNew(arg1:SupportedType, arg2:SupportedType2 /* ... */):POwnedPtr<MyStruct>;
 ```
-`PHaxeCreated` is explained below on the [pointers to Non-UObjects](Extern-definitions#pointers-to-non-uobjects).
+`POwnedPtr` is explained below on the [pointers to Non-UObjects](Extern-definitions#pointers-to-non-uobjects).
 
 Sometimes you may want or need to create a struct not using `new` - instead having it as a struct. This puts a little less strain on the garbage collector, and it avoids problems with some types that can't be deleted. You can do this with the `@:uname(".ctor")` metadata:
 ```haxe
