@@ -6,7 +6,7 @@ With it enabled, compilation times are greatly enhanced, and are normally just a
 ## Setting up
 Cppia is enabled by default on any unreal.hx project. When unreal.hx is installed on a new project, two directories are created on the root `/Haxe` directory: `Static` and `Script`. By default, any game code inside `Static` will be statically compiled (as C++ in hxcpp), and any code inside `Script` will be compiled by cppia - unless this is a build which is being compiled without the Unreal Editor support. This behaviour can be changed in various manners which will be explained in a later section.
 
-Once you have compiled statically, you can iterate quickly without performing a full recompilation by using the `gen-build-script.hxml` (ie by calling `haxe gen-build-script.hxml` from the command-line). If you have your editor open, the editor will watch for compilations and automatically reload the scripts.
+When overriding uobject-derived classes, or adding/renaming @:uproperties and @:ufunctions, you must perform a recompilation of the C++ code before the class and the new fields are available for you to use. Once you have compiled statically, you can then iterate quickly without performing a full recompilation by using the `gen-build-script.hxml` (ie by calling `haxe gen-build-script.hxml` from the command-line). If you have your editor open, the editor will watch for compilations and automatically reload the scripts.
 
 ## Limitations and remarks
 
