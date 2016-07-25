@@ -2,7 +2,7 @@ There are some very important considerations when dealing with unreal object in 
 
 ## GC's don't mix
 Unreal uses a mixed garbage collection / manual collection / shared pointers system. For types derived from UObjects, it uses garbage collection; for everything else it mostly uses pass-by-value structs or reference to structs, or shared pointers.
-Haxe can handle cleaning up pass-by-value structs, shared pointers and actual raw pointers (which are rare) automatically - provided that you [mark them accordingly](Extern-definitions#pointers-to-non-uobjects)
+Haxe can handle cleaning up pass-by-value structs and shared pointers automatically - provided that you [mark them accordingly](Extern-definitions#pointers-to-non-uobjects). External pointers (`PPtr`) or references (`PRef`) cannot be cleaned up automatically, so care must be taken to not use an external pointer or reference that outlives its lifetime. Generally it is a good idea to use shared pointers or copy the values if you are not sure about these objects' lifetime.
 
 For UObject-derived types, there is no way to deal with both garbage collection systems and not run into circular reference issues that never get collected.
 
