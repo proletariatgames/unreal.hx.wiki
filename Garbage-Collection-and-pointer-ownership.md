@@ -8,7 +8,7 @@ Also note that uproperties and properties of native ustructs/uobjects are always
 On UObject-derived types, there is no way to deal with both garbage collection systems and not run into circular reference issues that never get collected.
 
 So instead, all UObject-derived types still need to follow the same rules as Unreal applies to them - only references that are UPROPERTY can keep an instance alive.
-This means that you can end up with a Haxe UObject which is still alive, but points to a dead (already collected) `UObject`. Beware of this behavior! You can check if the underlying UObject reference is still alive by calling the Haxe `isValid` function, which can be called even if the underlying C++ object was collected already.
+This means that you can end up with a Haxe UObject which is still alive, but points to a dead (already collected) `UObject`. Beware of this behavior! You can check if the underlying UObject reference is still alive by calling the Haxe `isValid` function, which can be called even if the underlying C++ object was collected already. See [weak object references](https://github.com/proletariatgames/unreal.hx/wiki/Garbage-Collection-and-pointer-ownership#weak-uobject-references) below.
 
 ### uextension classes
 On Haxe classes that extend a UObject-derived class, the C++ class will keep a root reference to the Haxe object - so this ensures that while the C++ class is still alive, the Haxe object will also be alive, and that the Haxe object will only be collected after the C++ class is collected
