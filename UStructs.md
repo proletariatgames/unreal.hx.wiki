@@ -12,13 +12,24 @@ typedef FHaxeStruct = unreal.UnrealStruct<FHaxeStruct, [{
 }]>;
 
 // Use the static create() function instead of operator new:
-var f = FHaxeStruct.create(); 
+var f = FHaxeStruct.create();  // new FHaxeStruct() also works
 ```
 
 > Please note that you cannot use keywords like `public`, `private` and `static` in this context. All fields in a struct definition are public by default.
 > If you must specify a private or static field, you may use the `@:private` or `@:static` metadata
 
-Alternatively, you can extend `:uextern` ustructs that were defined in C++.
+Alternatively, you can extend `:uextern` ustructs that were defined in C++, by setting an extra parameter to the `UnrealStruct`:
+
+```haxe
+typedef FHaxeStruct = unreal.UnrealStruct<FHaxeStruct, FSuperType, [{
+  @:uproperty
+  var name:FString;
+  @:uproperty
+  var fname:FName;
+}]>;
+```
+
+This example will create a `USTRUCT() struct FHaxeStruct : public FSuperType` in C++
  
 Limitations:
 - Only `:uproperty` member variables are supported.
