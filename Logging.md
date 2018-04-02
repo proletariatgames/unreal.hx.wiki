@@ -17,3 +17,16 @@ trace("Error", "SomeError");
 ```haxe
 trace("Fatal", "SomeError"); // use this only if the error is not recoverable
 ```
+
+## Using Log Categories
+
+You can define your own log category by using `unreal.LogCategory`: 
+
+```haxe
+static var SomeCategory = unreal.LogCategory.get("LogSomething");
+
+// snip ...
+
+trace('Error', SomeCategory, "Some Category error");
+trace(SomeCategory, "Some Category log");
+```
