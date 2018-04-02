@@ -1,5 +1,3 @@
-> *This document describes the latest version that is on master (Haxe 3.3). For older versions (haxe 3.2 or Unreal 4.9), check the page wiki history*
-
 #Defining in Haxe
 You can create a ustruct in Haxe by creating a typedef to UnrealStruct. Its first type parameter should point to the very same typedef that is defining it, and the second should contain the struct definition:
 
