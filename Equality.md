@@ -1,8 +1,4 @@
-> *This document describes the latest version that is on master (Haxe 3.3). For older versions (haxe 3.2 or Unreal 4.9), check the page wiki history*
-
 Haxe's `==` operator only compares pointer (physical) equality. So its behavior might be unexpected in some cases where C++'s own equals operator behavior is expected.
-
-UE4Haxe supports C++'s own equals operator by adding a helper inside the `unreal.CoreAPI` module. It is advised that it is used through static extensions with [using](http://haxe.org/manual/lf-static-extension.html).
 
 ## Structural Equality
 Non-UObjects automatically implement an extra `equals` function. It uses C++'s `operator ==` if available.
