@@ -1,4 +1,4 @@
-UE4Hx supports defining externs to C++ templated non-uobject types.
+Unreal.hx supports defining externs to C++ templated non-uobject types.
 
 Their extern declaration is very simple and close to how one would declare a generic type in Haxe:
 
@@ -66,4 +66,16 @@ In this case, you must use the special `@:typeName` metadata:
 
 ```haxe
   @:typeName @:global public static function NewObject<T>():PExternal<T>; // PExternal indicates that the returned type is a pointer
+```
+
+### `@:noTemplate`
+
+Sometimes, Unreal provides a templated function that provides no other benefit than allowing one to not have to call `.Cast<>` by themselves. For example, `DuplicateObject` works just as well if it's called with a `<UObject>` implementation, and the template only helps by already casting the result to the same type as the source. `@:noTemplate` allows you to define an extern that is generic on Haxe, but not used as a template in the C++ glue code. This is beneficial because it allows you to still have the benefit of the generic function definition, but without the downsides that come from it, which are the need to perform a C++ compilation every time a new template is used.
+`DuplicateObject` is defined as such in the Unreal.hx externs:
+
+```haxe
+  @:glueCppIncludes("UObject/UObjectGlobals.h")
+  @:uname("DuplicateObject<UObject>")
+  @:noTemplate
+  @:global public static function DuplicateObject<T : UObject>(sourceObject:T, destOuter:UObject, ?name:FName):T;
 ```
