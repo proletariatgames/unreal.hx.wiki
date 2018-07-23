@@ -89,6 +89,9 @@ The `@:uname("new")` should only be used in cases where you need a pointer that 
 
 Structs created using `@:uname(".ctor")` are managed by Haxe - so they will be destroyed when the hxcpp garbage collector collects it.
 
+> Please note that on the context of non-UObject extern definitions, `public function new()` in Haxe is equivalent
+> to `@:uname(".ctor")
+
  * *Operators* - UE4Haxe supports some C++ operators. Whenever possible, it follows the CLI naming convention for naming them:
    * Array (bracketed) access: `get_Item` and `set_Item` - for getting and setting a new item
    * Dereference operator (*someInstance): `op_Dereference`
