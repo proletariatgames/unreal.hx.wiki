@@ -4,7 +4,7 @@
 * `@:thisConst` - the following member function is treated as `const` in C++.
 * `@:uclass([flags])` - used before a class declaration to indicate that the class should be exposed as a UE4 `UCLASS` with the corresponding `flags.`
 * `@:uenum([flags])` - used to declare UE4 `UENUM` with the corresponding flags. See [Enums](Enums).
-* `@:uexpose` - the following data member or member function should be exposed to C++. This is not required for `@:uproperty` nor `@:ufunction` since those are automatically exposed to C++.
+* `@:uexpose` - the following data member or member function should be exposed to C++.
 * `@:uextern` - used before an `extern class` declaration to indicate that the class is defined in C++
 * `@:umeta(properties)` - used in `@:uenum` delcarations to add metadata to individual enum values. See [Enums](Enums).
 * `@:ufunction([flags]` - the following function is a UE4 `UFUNCTION` with the corresponding `flags`. [uextension section](Extending-UObject-derived-Classes#ufunction-metas).
